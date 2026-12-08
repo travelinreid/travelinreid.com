@@ -36,29 +36,29 @@ a:focus-visible { outline: 3px solid #2F6FEB; outline-offset: 4px; border-radius
 .arm-num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #556070; }
 .arm-name { font-size: 21px; font-weight: 700; margin: 0; }
 .arm-tests { font-size: 15px; color: var(--muted); margin: 0; line-height: 1.45; }
-.ad-link { display: block; text-decoration: none; border-radius: 12px; transition: transform .15s ease, box-shadow .15s ease; }
-.ad-link:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(20,33,61,0.18); }
-.ad-scaler { width: 100%; max-width: 440px; overflow: hidden; border-radius: 12px; border: 1px solid #DADDE1; background: #fff; }
+.post-link { display: block; text-decoration: none; border-radius: 12px; transition: transform .15s ease, box-shadow .15s ease; }
+.post-link:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(20,33,61,0.18); }
+.frame { width: 100%; max-width: 440px; overflow: hidden; border-radius: 12px; border: 1px solid #DADDE1; background: #fff; }
 .see { font-weight: 700; font-size: 16px; }
 .default-link { margin: 8px 0 56px; font-size: 16px; }
 
-/* --- Facebook feed ad mockup, drawn at 440px and scaled to fit --- */
-.ad { width: 440px; background: #fff; color: #050505; transform-origin: top left; }
-.ad-head { padding: 12px; display: flex; gap: 10px; align-items: center; }
-.ad-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-.ad-who { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
-.ad-who b { font-size: 15px; font-weight: 600; }
-.ad-who small { font-size: 12px; color: #65676B; }
-.ad-more { font-size: 20px; color: #65676B; letter-spacing: 1px; }
-.ad-primary { margin: 0; padding: 0 12px 12px; font-size: 15px; line-height: 1.35; }
-.ad-img { width: 440px; height: 440px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
-.ad-bar { background: #F0F2F5; padding: 10px 12px; display: flex; gap: 12px; align-items: center; }
-.ad-bar div { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ad-bar small { font-size: 12px; color: #65676B; text-transform: uppercase; }
-.ad-bar b { font-size: 16px; font-weight: 700; }
-.ad-cta { flex: 0 0 auto; background: #E4E6EB; font-size: 15px; font-weight: 600; padding: 9px 14px; border-radius: 6px; }
-.ad-actions { display: flex; justify-content: space-around; padding: 10px 12px; border-top: 1px solid #E4E6EB; font-size: 14px; font-weight: 600; color: #65676B; }
-.ad-foot { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+/* --- Facebook feed post mockup (class names avoid "ad" so ad blockers leave them alone), drawn at 440px and scaled to fit --- */
+.post { width: 440px; background: #fff; color: #050505; transform-origin: top left; }
+.post-head { padding: 12px; display: flex; gap: 10px; align-items: center; }
+.post-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.post-who { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
+.post-who b { font-size: 15px; font-weight: 600; }
+.post-who small { font-size: 12px; color: #65676B; }
+.post-more { font-size: 20px; color: #65676B; letter-spacing: 1px; }
+.post-text { margin: 0; padding: 0 12px 12px; font-size: 15px; line-height: 1.35; }
+.post-art { width: 440px; height: 440px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+.post-bar { background: #F0F2F5; padding: 10px 12px; display: flex; gap: 12px; align-items: center; }
+.post-bar div { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.post-bar small { font-size: 12px; color: #65676B; text-transform: uppercase; }
+.post-bar b { font-size: 16px; font-weight: 700; }
+.post-cta { flex: 0 0 auto; background: #E4E6EB; font-size: 15px; font-weight: 600; padding: 9px 14px; border-radius: 6px; }
+.post-actions { display: flex; justify-content: space-around; padding: 10px 12px; border-top: 1px solid #E4E6EB; font-size: 14px; font-weight: 600; color: #65676B; }
+.post-foot { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
 
 footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--muted); }
 @media (max-width: 520px) { .wrap { padding: 0 18px; } }
@@ -93,15 +93,15 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14p
         <h2 class="arm-name">School watch</h2>
         <p class="arm-tests">Will people pay so they aren't caught off guard by a board decision?</p>
       </div>
-      <a class="ad-link" href="landing/?ad=watch" aria-label="Ad 1, School watch: see its landing page">
-        <div class="ad-scaler"><div class="ad">
-          <div class="ad-head">
-            <div class="ad-avatar"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg></div>
-            <div class="ad-who"><b>The Kalamazoo Monitor</b><small>Sponsored · Paid for by Reid Williams</small></div>
-            <span class="ad-more" aria-hidden="true">···</span>
+      <a class="post-link" href="landing/?from=watch" aria-label="Ad 1, School watch: see its landing page">
+        <div class="frame"><div class="post">
+          <div class="post-head">
+            <div class="post-avatar"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <div class="post-who"><b>The Kalamazoo Monitor</b><small>Sponsored · Paid for by Reid Williams</small></div>
+            <span class="post-more" aria-hidden="true">···</span>
           </div>
-          <p class="ad-primary">Pick your child's school. When it shows up on a KPS board agenda, we tell you what's being decided, before the vote.</p>
-          <div class="ad-img" style="background: #14213D">
+          <p class="post-text">Pick your child's school. When it shows up on a KPS board agenda, we tell you what's being decided, before the vote.</p>
+          <div class="post-art" style="background: #14213D">
             <div class="display" style="font-size: 42px; line-height: 1; color: #FFC72C; letter-spacing: -0.02em">Know before the vote.</div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <div style="background: #fff; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 10px 24px rgba(0,0,0,0.3)">
@@ -114,13 +114,13 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14p
                 <span style="font-size: 15px; font-weight: 700; color: #14213D">What the board will decide Thursday</span>
               </div>
             </div>
-            <div class="ad-foot" style="color: #fff; justify-content: space-between"><span>The Kalamazoo Monitor · Fall 2027</span><span style="font-size: 12px; font-weight: 500; color: #C9D0DC">Example alert</span></div>
+            <div class="post-foot" style="color: #fff; justify-content: space-between"><span>The Kalamazoo Monitor · Fall 2027</span><span style="font-size: 12px; font-weight: 500; color: #C9D0DC">Example alert</span></div>
           </div>
-          <div class="ad-bar"><div><small>kzoomonitor.org</small><b>Know before the board votes</b></div><span class="ad-cta">Sign up</span></div>
-          <div class="ad-actions"><span>Like</span><span>Comment</span><span>Share</span></div>
+          <div class="post-bar"><div><small>kzoomonitor.org</small><b>Know before the board votes</b></div><span class="post-cta">Sign up</span></div>
+          <div class="post-actions"><span>Like</span><span>Comment</span><span>Share</span></div>
         </div></div>
       </a>
-      <a class="see" href="landing/?ad=watch">See the landing page →</a>
+      <a class="see" href="landing/?from=watch">See the landing page →</a>
     </article>
 
     <!-- Ad 2: Promise calculator -->
@@ -130,15 +130,15 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14p
         <h2 class="arm-name">Promise calculator</h2>
         <p class="arm-tests">Does a free, personal dollar answer right now pull people in?</p>
       </div>
-      <a class="ad-link" href="landing/?ad=promise" aria-label="Ad 2, Promise calculator: see its landing page">
-        <div class="ad-scaler"><div class="ad">
-          <div class="ad-head">
-            <div class="ad-avatar"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg></div>
-            <div class="ad-who"><b>The Kalamazoo Monitor</b><small>Sponsored · Paid for by Reid Williams</small></div>
-            <span class="ad-more" aria-hidden="true">···</span>
+      <a class="post-link" href="landing/?from=promise" aria-label="Ad 2, Promise calculator: see its landing page">
+        <div class="frame"><div class="post">
+          <div class="post-head">
+            <div class="post-avatar"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <div class="post-who"><b>The Kalamazoo Monitor</b><small>Sponsored · Paid for by Reid Williams</small></div>
+            <span class="post-more" aria-hidden="true">···</span>
           </div>
-          <p class="ad-primary">See how much of college the Kalamazoo Promise could cover for your child. A free calculator for KPS families.</p>
-          <div class="ad-img" style="background: #FFC72C">
+          <p class="post-text">See how much of college the Kalamazoo Promise could cover for your child. A free calculator for KPS families.</p>
+          <div class="post-art" style="background: #FFC72C">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
               <div class="display" style="font-size: 34px; line-height: 1.02; color: #14213D">How much will the Promise pay?</div>
               <span class="display" style="flex: 0 0 auto; background: #14213D; color: #FFC72C; font-size: 18px; padding: 8px 14px; border-radius: 999px; transform: rotate(6deg)">FREE</span>
@@ -151,13 +151,13 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14p
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; background: #FAF7F0; border-radius: 10px; padding: 12px 14px"><span style="font-size: 14px; font-weight: 600; color: #14213D">Your child's estimate</span><span class="display" style="font-size: 26px; color: #14213D">$ ? ? ?</span></div>
             </div>
-            <div class="ad-foot" style="color: #14213D"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg>The Kalamazoo Monitor · For KPS families</div>
+            <div class="post-foot" style="color: #14213D"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg>The Kalamazoo Monitor · For KPS families</div>
           </div>
-          <div class="ad-bar"><div><small>kzoomonitor.org</small><b>What will the Promise pay?</b></div><span class="ad-cta">Get offer</span></div>
-          <div class="ad-actions"><span>Like</span><span>Comment</span><span>Share</span></div>
+          <div class="post-bar"><div><small>kzoomonitor.org</small><b>What will the Promise pay?</b></div><span class="post-cta">Get offer</span></div>
+          <div class="post-actions"><span>Like</span><span>Comment</span><span>Share</span></div>
         </div></div>
       </a>
-      <a class="see" href="landing/?ad=promise">See the landing page →</a>
+      <a class="see" href="landing/?from=promise">See the landing page →</a>
     </article>
 
     <!-- Ad 3: Special education guide -->
@@ -167,15 +167,15 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14p
         <h2 class="arm-name">Special education guide</h2>
         <p class="arm-tests">Do families getting through a hard process want something different?</p>
       </div>
-      <a class="ad-link" href="landing/?ad=iep" aria-label="Ad 3, Special education guide: see its landing page">
-        <div class="ad-scaler"><div class="ad">
-          <div class="ad-head">
-            <div class="ad-avatar"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg></div>
-            <div class="ad-who"><b>The Kalamazoo Monitor</b><small>Sponsored · Paid for by Reid Williams</small></div>
-            <span class="ad-more" aria-hidden="true">···</span>
+      <a class="post-link" href="landing/?from=iep" aria-label="Ad 3, Special education guide: see its landing page">
+        <div class="frame"><div class="post">
+          <div class="post-head">
+            <div class="post-avatar"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <div class="post-who"><b>The Kalamazoo Monitor</b><small>Sponsored · Paid for by Reid Williams</small></div>
+            <span class="post-more" aria-hidden="true">···</span>
           </div>
-          <p class="ad-primary">What KPS must do for students with an IEP (a special education plan), and by when. A free guide for families.</p>
-          <div class="ad-img" style="background: #FAF7F0">
+          <p class="post-text">What KPS must do for students with an IEP (a special education plan), and by when. A free guide for families.</p>
+          <div class="post-art" style="background: #FAF7F0">
             <div class="display" style="font-size: 34px; line-height: 1.04; color: #14213D">Special education at KPS, in clear words.</div>
             <div style="background: #fff; border: 2px solid #14213D; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
               <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #556070">IEP AND 504 GUIDE</span><span style="background: #FFC72C; color: #14213D; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 5px">FREE</span></div>
@@ -184,13 +184,13 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14p
               <div style="display: flex; gap: 10px; align-items: center; border-top: 1px solid #E6E0D2; padding-top: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span style="font-size: 15px; font-weight: 600; color: #14213D">What to bring to an IEP meeting</span></div>
               <div style="display: flex; gap: 10px; align-items: center; border-top: 1px solid #E6E0D2; padding-top: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span style="font-size: 15px; font-weight: 600; color: #14213D">Who to call when something is wrong</span></div>
             </div>
-            <div class="ad-foot" style="color: #14213D"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#FFC72C" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg>The Kalamazoo Monitor · For KPS families</div>
+            <div class="post-foot" style="color: #14213D"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#FFC72C" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg>The Kalamazoo Monitor · For KPS families</div>
           </div>
-          <div class="ad-bar"><div><small>kzoomonitor.org</small><b>KPS IEP rights, explained</b></div><span class="ad-cta">Get offer</span></div>
-          <div class="ad-actions"><span>Like</span><span>Comment</span><span>Share</span></div>
+          <div class="post-bar"><div><small>kzoomonitor.org</small><b>KPS IEP rights, explained</b></div><span class="post-cta">Get offer</span></div>
+          <div class="post-actions"><span>Like</span><span>Comment</span><span>Share</span></div>
         </div></div>
       </a>
-      <a class="see" href="landing/?ad=iep">See the landing page →</a>
+      <a class="see" href="landing/?from=iep">See the landing page →</a>
     </article>
 
     <!-- Ad 4: Commitments tracker -->
@@ -200,15 +200,15 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14p
         <h2 class="arm-name">Promises kept?</h2>
         <p class="arm-tests">Who signs up when the offer is keeping track of what the district committed to?</p>
       </div>
-      <a class="ad-link" href="landing/?ad=commitments" aria-label="Ad 4, Promises kept: see its landing page">
-        <div class="ad-scaler"><div class="ad">
-          <div class="ad-head">
-            <div class="ad-avatar"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg></div>
-            <div class="ad-who"><b>The Kalamazoo Monitor</b><small>Sponsored · Paid for by Reid Williams</small></div>
-            <span class="ad-more" aria-hidden="true">···</span>
+      <a class="post-link" href="landing/?from=commitments" aria-label="Ad 4, Promises kept: see its landing page">
+        <div class="frame"><div class="post">
+          <div class="post-head">
+            <div class="post-avatar"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#fff" stroke="#14213D" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <div class="post-who"><b>The Kalamazoo Monitor</b><small>Sponsored · Paid for by Reid Williams</small></div>
+            <span class="post-more" aria-hidden="true">···</span>
           </div>
-          <p class="ad-primary">KPS makes commitments to families every year. We are keeping a public list of which ones are kept.</p>
-          <div class="ad-img" style="background: #14213D; color: #fff">
+          <p class="post-text">KPS makes commitments to families every year. We are keeping a public list of which ones are kept.</p>
+          <div class="post-art" style="background: #14213D; color: #fff">
             <div class="display" style="font-size: 40px; line-height: 1; color: #FFC72C; letter-spacing: -0.02em">Promises made. Promises kept?</div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C9D0DC">COMMITMENTS TRACKER</span>
@@ -217,13 +217,13 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14p
               <div class="trk"><div><i style="width: 95%"></i><i style="width: 70%"></i></div><span class="pill not">Not kept</span></div>
               <div class="trk"><div><i style="width: 75%"></i><i style="width: 50%"></i></div><span class="pill chk">Checking</span></div>
             </div>
-            <div class="ad-foot"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#FFC72C" stroke="#FFC72C" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg>The Kalamazoo Monitor · Fall 2027</div>
+            <div class="post-foot"><svg width="24" height="17" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="5" fill="#FFC72C" stroke="#FFC72C" stroke-width="3"/><circle cx="10" cy="14" r="3.5" fill="#14213D"/><path d="M18 10h13M18 18h9" stroke="#14213D" stroke-width="3" stroke-linecap="round"/></svg>The Kalamazoo Monitor · Fall 2027</div>
           </div>
-          <div class="ad-bar"><div><small>kzoomonitor.org</small><b>Did KPS keep its promises?</b></div><span class="ad-cta">Learn more</span></div>
-          <div class="ad-actions"><span>Like</span><span>Comment</span><span>Share</span></div>
+          <div class="post-bar"><div><small>kzoomonitor.org</small><b>Did KPS keep its promises?</b></div><span class="post-cta">Learn more</span></div>
+          <div class="post-actions"><span>Like</span><span>Comment</span><span>Share</span></div>
         </div></div>
       </a>
-      <a class="see" href="landing/?ad=commitments">See the landing page →</a>
+      <a class="see" href="landing/?from=commitments">See the landing page →</a>
     </article>
 
   </section>
@@ -248,7 +248,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14p
 <script>
 // Each ad is drawn at its real 440px width, then scaled down to fit narrower columns.
 function fitAds() {
-  document.querySelectorAll('.ad-scaler').forEach(function (box) {
+  document.querySelectorAll('.frame').forEach(function (box) {
     var ad = box.firstElementChild;
     var scale = Math.min(1, box.clientWidth / 440);
     ad.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';

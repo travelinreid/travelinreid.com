@@ -123,10 +123,10 @@ footer.site a { color: #fff; }
     <a class="back" href="../">← All four ads</a>
     <span class="label">Landing page for:</span>
     <nav aria-label="Landing page versions">
-      <a href="?ad=watch" data-arm="watch">1 · School watch</a>
-      <a href="?ad=promise" data-arm="promise">2 · Promise</a>
-      <a href="?ad=iep" data-arm="iep">3 · Special ed</a>
-      <a href="?ad=commitments" data-arm="commitments">4 · Promises kept</a>
+      <a href="?from=watch" data-arm="watch">1 · School watch</a>
+      <a href="?from=promise" data-arm="promise">2 · Promise</a>
+      <a href="?from=iep" data-arm="iep">3 · Special ed</a>
+      <a href="?from=commitments" data-arm="commitments">4 · Promises kept</a>
       <a href="./" data-arm="default">No ad</a>
     </nav>
     <span class="flag">Mockup · forms don't send anything</span>
@@ -333,7 +333,7 @@ footer.site a { color: #fff; }
     iep: { t: 'Know what KPS must do for students with an IEP.', s: 'Get our free guide to special education rights and timelines at KPS, in clear language. Join the early list and we will send it to you.', offer: 'the special education guide and ' + calc },
     commitments: { t: 'KPS makes promises to families. We are keeping track.', s: 'We are building a public list of the district’s commitments and whether each one is kept. Join to follow it, and to tell us what to check.' }
   };
-  var param = new URLSearchParams(location.search).get('ad');
+  var param = new URLSearchParams(location.search).get('from');
   var arm = arms.hasOwnProperty(param) ? param : 'default';
   var a = arms[arm];
   var offer = a.offer || calc;
