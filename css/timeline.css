@@ -187,6 +187,11 @@ nav {
   .nav-links { gap: 10px; }
   .nav-links a { font-size: 10px; }
 }
+@media (max-width: 340px) {
+  .wordmark { font-size: 13px; }
+  .nav-links { gap: 8px; }
+  .nav-links a { font-size: 9.5px; letter-spacing: 0; }
+}
 .nav-back {
   font-family: 'geomanistmedium', sans-serif;
   font-size: 12px;
