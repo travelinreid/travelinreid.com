@@ -552,7 +552,9 @@ mark.todo {
   .vshot-empty { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 480px) {
-  .wip-nav .nav-links { gap: 14px; }
+  .wip-nav { padding: 0 14px; gap: 12px; }
+  .wip-nav .wordmark { font-size: 15px; }
+  .wip-nav .nav-links { gap: 10px; }
   .wip-nav .nav-links a { font-size: 11px; }
   .wip-pager { grid-template-columns: 1fr; }
   .wip-meta { grid-template-columns: 1fr; }

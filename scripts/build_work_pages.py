@@ -417,6 +417,7 @@ def page(p, i, projects, shared):
     <li><a href="../../#about">About</a></li>
     <li><a href="../../#one-big-idea">One Big Idea</a></li>
     <li><a href="../../#dispatches">Dispatches</a></li>
+    <li><a href="../../photography.html">Photography</a></li>
   </ul>
 </nav>
 
