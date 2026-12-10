@@ -246,6 +246,22 @@ def visual_imposition(items):
 </div>'''
 
 
+def visual_phones(items, name):
+    """Phone screenshots side by side. Bullets: "images/work/file.jpg | Label"."""
+    shots = []
+    for i, it in enumerate(items, 1):
+        path, _, label = [x.strip() for x in it.partition("|")]
+        if not (ROOT / path).exists():
+            warn(f"{name}: phone screenshot not found at {path}")
+            inner = f'<div class="vphone-empty"><code>{html.escape(path)}</code></div>'
+        else:
+            alt = f"{name}: {label}" if label else f"Screenshot of {name}"
+            inner = f'<img src="../../{html.escape(path)}" alt="{html.escape(alt)}" loading="lazy">'
+        cap = f'<p class="vphone-label"><span>{i}</span>{inline(label)}</p>' if label else ""
+        shots.append(f'<li class="vphone"><div class="vphone-frame">{inner}</div>{cap}</li>')
+    return f'<ol class="vphones" style="--n:{len(shots)}">{"".join(shots)}</ol>'
+
+
 def visual_screenshot(p, domain):
     img = p["meta"].get("image", "")
     if img and (ROOT / img).exists():
@@ -276,8 +292,10 @@ def render_visual(p, domain):
         return visual_screenshot(p, domain)
     if kind == "imposition":
         return visual_imposition(items)
+    if kind == "phones":
+        return visual_phones(items, p["name"])
     if kind:
-        warn(f"{p['name']}: unknown visual '{kind}' (use loop, tree, timeline, imposition or screenshot)")
+        warn(f"{p['name']}: unknown visual '{kind}' (use loop, tree, timeline, imposition, phones or screenshot)")
     return ""
 
 

@@ -330,6 +330,34 @@ mark.todo {
 .vimp-legend .is-cut::before { width: 18px; border-top: 2px dashed var(--tr-rust); }
 .vimp-legend .is-flip::before { content: "↻"; font-size: 13px; color: var(--tr-blue-mid); }
 
+/* Phone screenshots, side by side */
+.vphones {
+  list-style: none; margin: 0;
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 220px));
+  justify-content: center; gap: 40px;
+  padding: 48px 40px 40px;
+}
+.vphone-frame {
+  aspect-ratio: 1 / 2;
+  border: 7px solid var(--tr-charcoal);
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 32px -18px rgba(44,44,40,0.45);
+}
+.vphone-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.vphone-empty { height: 100%; display: flex; align-items: center; justify-content: center; padding: 12px; text-align: center; }
+.vphone-empty code { font-family: var(--font-sans); font-size: 11px; color: var(--tr-charcoal-dim); word-break: break-all; }
+.vphone-label {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 16px;
+  font-family: var(--font-sans-medium); font-size: 13px; color: var(--tr-charcoal);
+}
+.vphone-label span {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--tr-blue); color: #fff; font-size: 10px; line-height: 20px; text-align: center;
+}
+
 /* Screenshot frame */
 .vshot { overflow: hidden; border: 1px solid var(--tr-rule); background: #fff !important; }
 .vshot-bar {
@@ -492,6 +520,14 @@ mark.todo {
   .vloop-nodes::after { content: "↺ and back to 1"; font-family: var(--font-sans); font-size: 12px; color: var(--tr-blue-mid); padding-left: 12px; }
   .vtl-row { grid-template-columns: 52px minmax(0, 1fr); row-gap: 4px; }
   .vimp { grid-template-columns: 1fr; gap: 20px; padding: 28px 24px; }
+  .vphones {
+    grid-template-columns: repeat(var(--n), 172px); justify-content: start;
+    gap: 18px; padding: 28px 22px 24px;
+    overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  }
+  .vphone { scroll-snap-align: center; }
+  .vphone-frame { border-width: 4px; border-radius: 16px; }
+  .vphone-label { font-size: 12px; text-align: center; }
   .vimp-arrow { transform: rotate(90deg); padding: 0; justify-self: center; }
   .vtl-label { grid-column: 2; }
   .vtl-axis { margin-left: 70px; margin-right: 0; }

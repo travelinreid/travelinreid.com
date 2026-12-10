@@ -349,3 +349,50 @@ The classic eight-page zine. Pages 1–8 land on one sheet, top row upside down;
 ## Before you go
 
 The Mac alpha is open to testers. Email me from the Samizdat page to get a copy.
+
+# Tiger Tiles
+
+slug: tiger-tiles
+pill: Tiger Tiles
+url: https://2048.travelinreid.com
+status: Play ball!
+role: Product Owner
+started: 2014 (rebuilt 2026)
+built_with: Codex/ChatGPT, JavaScript, Cloudflare Pages
+visual: phones
+
+## Summary
+
+The classic tile game 2048, with Detroit Tigers faces instead of numbers. Pick 12 players, from today's roster or the all-time greats, and merge your way up the lineup.
+
+## What it is
+
+Tiger Tiles is 2048 with faces in place of numbers. Before each game, you choose a roster (Detroit's current team or 40 all-time greats from a fan vote) and pick the 12 players who'll be your tiles. Each new game shuffles them onto the values from 2 to 4096.
+Swipe, or use the arrow keys, to slide the board. Two matching faces merge into the next player up the ladder. Reach 2048 to unlock your 11th player, and 4096 to complete the lineup. Top-ten scores get your initials on a shared high-score board.
+
+## Why I work on it
+
+Years ago, I made a version of 2048 with that season's Tigers lineup on the tiles. It was a hit with Tigers fans, and especially with my mother-in-law, the biggest Tigers fan I know.
+I rebuilt it for her, with a twist: this time, players choose their own faces.
+
+## What's different
+
+- **You pick the lineup.** Choose 12 faces from 40 before every game, or draw a random dozen.
+- **Two eras of Tigers.** Play with today's roster or with Detroit's all-time greats, from Ty Cobb to Miguel Cabrera.
+- **Made for phones.** Swipe to play. No account, no ads, no tracking.
+- **Shoot for the leaderboard.** Finish in the all-time top ten and you'll be asked for your initials, arcade-style, to claim your spot on the high-score board.
+
+## Visual
+
+<!-- phones: one bullet per phone screenshot, "image path | label", in order. -->
+- images/work/tiger-tiles-1-start.jpg | Start a game
+- images/work/tiger-tiles-2-faces.jpg | Pick 12 faces
+- images/work/tiger-tiles-3-play.jpg | Merge up the lineup
+
+## Caption
+
+Choose a roster, pick your 12 faces, then merge matching faces to work your way up the lineup.
+
+## Before you go
+
+It plays best on a phone. Swipe to slide the tiles.
