@@ -340,7 +340,7 @@ def page(p, i, projects, shared):
 
     # Exit button
     if real_url:
-        cta = f'''<a class="exit-btn" href="{html.escape(real_url)}" rel="noopener">
+        cta = f'''<a class="exit-btn" href="{html.escape(real_url)}" rel="noopener" data-umami-event="site-wip-go" data-umami-event-project="{html.escape(m["slug"])}">
         <span>{html.escape(fill(shared.get("cta", "Go to {name}"), name=name))}</span>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </a>'''
@@ -384,7 +384,7 @@ def page(p, i, projects, shared):
   </section>'''
 
     others = "".join(
-        f'<a href="../{html.escape(o["meta"]["slug"])}/" class="chip">{html.escape(o["meta"].get("pill", o["name"]))}</a>'
+        f'<a href="../{html.escape(o["meta"]["slug"])}/" class="chip" data-umami-event="site-wip-click" data-umami-event-project="{html.escape(o["meta"]["slug"])}">{html.escape(o["meta"].get("pill", o["name"]))}</a>'
         for o in projects if o is not p
     )
     prev_p = projects[i - 1] if i > 0 else projects[-1]
@@ -490,7 +490,7 @@ def page(p, i, projects, shared):
 def update_homepage(projects):
     src = HOMEPAGE.read_text(encoding="utf-8")
     pills = "\n".join(
-        f'      <a href="work/{html.escape(p["meta"]["slug"])}/" class="chip">{html.escape(p["meta"].get("pill", p["name"]))}</a>'
+        f'      <a href="work/{html.escape(p["meta"]["slug"])}/" class="chip" data-umami-event="site-wip-click" data-umami-event-project="{html.escape(p["meta"]["slug"])}">{html.escape(p["meta"].get("pill", p["name"]))}</a>'
         for p in projects
     )
     block = f"{PILLS_START}\n{pills}\n      {PILLS_END}"

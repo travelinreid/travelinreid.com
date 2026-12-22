@@ -1029,6 +1029,7 @@
           headers: { 'Accept': 'application/json' }
         });
         if (!res.ok) throw new Error('Request failed: ' + res.status);
+        if (window.trTrack) window.trTrack('site-contact-submit', { form: 'photography' });
         const done = document.createElement('div');
         done.className = 'form-success';
         done.setAttribute('role', 'status');

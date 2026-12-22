@@ -93,6 +93,22 @@
     } catch (e) { /* analytics must never break the page */ }
   };
 
+  // site-outbound: a click on a link to any site outside the seven
+  // hostnames, recorded by domain only. Links that carry their own
+  // data-umami-event (the Songs Influences links, for example) are skipped
+  // so nothing is counted twice.
+  document.addEventListener('click', function (e) {
+    try {
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a || a.hasAttribute('data-umami-event')) return;
+      var u = new URL(a.href, location.href);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+      var host = u.hostname.replace(/^www\./, '');
+      if (DOMAINS.indexOf(host) !== -1) return;
+      window.trTrack('site-outbound', { domain: host });
+    } catch (err) { /* never block the click */ }
+  }, true);
+
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://cloud.umami.is/script.js';
