@@ -379,7 +379,7 @@ I rebuilt it for her, with a twist: this time, players choose their own faces.
 
 - **You pick the lineup.** Choose 12 faces from 40 before every game, or draw a random dozen.
 - **Two eras of Tigers.** Play with today's roster or with Detroit's all-time greats, from Ty Cobb to Miguel Cabrera.
-- **Made for phones.** Swipe to play. No account, no ads, no tracking.
+- **Made for phones.** Swipe to play. No account, no ads, no cookies.
 - **Shoot for the leaderboard.** Finish in the all-time top ten and you'll be asked for your initials, arcade-style, to claim your spot on the high-score board.
 
 ## Visual

@@ -1,0 +1,92 @@
+/*
+  travelinreid.com analytics loader (Umami Cloud, no cookies)
+
+  One copy of this file, served from https://travelinreid.com/js/analytics.js,
+  is loaded by every travelinreid.com site: the main site, Dispatches (Ghost),
+  Tiger Tiles, Sweep, FizzBuzz, Shared Meaning and the Samizdat site.
+  Change it here and every site picks up the change.
+
+  Add it to a page's <head> with:
+    <script src="https://travelinreid.com/js/analytics.js" defer></script>
+  (pages on travelinreid.com itself can use src="/js/analytics.js")
+
+  Plan: "travelinreid.com analytics plan (Umami)" doc.
+*/
+(function () {
+  if (window.__trAnalytics) return;
+  window.__trAnalytics = true;
+
+  var WEBSITE_ID = '69ffa5da-59b6-48b0-b588-d15309a44388';
+
+  // Only these hostnames are counted. Local drafts (localhost) and preview
+  // deploys send nothing.
+  var DOMAINS = [
+    'travelinreid.com',
+    'dispatches.travelinreid.com',
+    '2048.travelinreid.com',
+    'sweep.travelinreid.com',
+    'fizzbuzz.travelinreid.com',
+    'shared-meaning.travelinreid.com',
+    'samizdat.travelinreid.com'
+  ];
+
+  // Query parameters the reports use. Everything else is dropped before
+  // anything is sent (for example Ghost's unsubscribe uuid/key).
+  var KEEP_PARAMS = ['s', 'tag', 'rec', 'utm_source', 'utm_medium',
+    'utm_campaign', 'utm_content', 'ref'];
+
+  function cleanUrl(raw) {
+    var u = new URL(raw, location.origin);
+    Array.from(u.searchParams.keys()).forEach(function (k) {
+      if (KEEP_PARAMS.indexOf(k) === -1) u.searchParams.delete(k);
+    });
+    u.hash = '';
+    return u.toString();
+  }
+
+  // Called by the Umami tracker before each send (data-before-send).
+  // It must exist before the tracker loads, which is why it lives here.
+  window.trBeforeSend = function (type, payload) {
+    try {
+      if (payload && payload.url) payload.url = cleanUrl(payload.url);
+      // The previous page's query string can carry the same private
+      // parameters, so referrers keep only their path (same-site referrers,
+      // which Umami sends as a bare path) or origin and path (other sites).
+      if (payload && payload.referrer) {
+        var r = new URL(payload.referrer, location.origin);
+        payload.referrer = payload.referrer.charAt(0) === '/'
+          ? r.pathname
+          : r.origin + r.pathname;
+      }
+    } catch (e) { /* send the payload unchanged rather than break */ }
+    return payload;
+  };
+
+  // Every custom event goes through this. It does nothing when Umami is
+  // blocked or not loaded yet, so it can never break a page or a game.
+  //   trTrack('tiles-game-start', { roster: 'current', pick: 'chosen' })
+  //   trTrack('songs-complete', { song: 'poppy-o', rec: 'original' }, { once: true })
+  window.trTrack = function (name, data, opts) {
+    try {
+      if (opts && opts.once) {
+        window.__trOnce = window.__trOnce || {};
+        var key = name + JSON.stringify(data || {});
+        if (window.__trOnce[key]) return;
+        window.__trOnce[key] = true;
+      }
+      if (window.umami && typeof window.umami.track === 'function') {
+        if (data) window.umami.track(name, data);
+        else window.umami.track(name);
+      }
+    } catch (e) { /* analytics must never break the page */ }
+  };
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://cloud.umami.is/script.js';
+  s.setAttribute('data-website-id', WEBSITE_ID);
+  s.setAttribute('data-domains', DOMAINS.join(','));
+  s.setAttribute('data-exclude-hash', 'true');
+  s.setAttribute('data-before-send', 'trBeforeSend');
+  (document.head || document.documentElement).appendChild(s);
+})();

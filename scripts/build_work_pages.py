@@ -408,6 +408,7 @@ def page(p, i, projects, shared):
   <link rel="icon" type="image/png" href="../../images/favicon.png">
   <link href="../../css/identity.css" rel="stylesheet">
   <link href="../../css/work.css" rel="stylesheet">
+  <script src="/js/analytics.js" defer></script>
 </head>
 <body class="wip-page">
 
