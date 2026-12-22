@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Songs — travelinreid</title>
+<link rel="stylesheet" href="css/songs.css">
+<link rel="stylesheet" href="css/song.css">
+  <script src="/js/analytics.js" defer></script>
+</head>
+<body>
+<nav class="site" id="site-nav">
+  <a href="../index.html" class="wordmark">travelinreid</a>
+  <ul class="nav-links">
+    <li class="hide-sm"><a href="../index.html#about">About</a></li>
+    <li class="hide-sm"><a href="../index.html#one-big-idea">One Big Idea</a></li>
+    <li><a href="../index.html#dispatches">Dispatches</a></li>
+    <li><a href="../photography.html">Photography</a></li>
+    <li><a href="index.html" class="active">Songs</a></li>
+  </ul>
+</nav>
+<div class="songbar">
+  <div class="sb-left"><a class="sb-crumb" href="index.html">Songs</a><div class="sb-now"></div></div>
+  <div class="sb-right">
+    <a class="sb-btn" id="sb-prev" href="#">← <span class="lbl">Previous</span></a>
+    <a class="sb-btn" id="sb-next" href="#"><span class="lbl">Next</span> →</a>
+    <button type="button" class="sb-btn contents" data-open-contents="">All songs</button>
+  </div>
+</div>
+
+<header class="song-head" data-screen-label="Song page">
+  <div><div class="song-no">&nbsp;</div><h1>&nbsp;</h1></div>
+  <dl class="song-meta"></dl>
+</header>
+
+<section class="recs-wrap" aria-label="Recordings">
+  <div class="recs-head"><div class="eyebrow">Recordings</div><div class="hint">Switch mid-song — it picks up at the same line.</div></div>
+  <div class="recs-grid"></div>
+</section>
+
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="lyrics">Lyrics</button><button type="button" role="tab" aria-selected="false" data-tab="notes">About the song</button></div>
+
+<main class="song-body" data-tab="lyrics">
+  <section class="lyr-col" aria-label="Lyrics">
+    <div class="lyr-head"><span class="following">Lyrics · <b>Original</b></span><button type="button" class="follow" aria-pressed="true">Follow along <i></i></button></div>
+    <div class="lyr-scroll">
+      <div class="lyrics"></div>
+    </div>
+    <button type="button" class="resume">↓  Back to the current line</button>
+  </section>
+
+  <article class="notes" aria-label="About the song"></article>
+</main>
+
+<section class="song-end" aria-label="More songs">
+  <button type="button" class="nextcard" data-open-contents=""><span class="k">Contents</span><span class="t">All songs</span><span class="f">Browse the whole book</span></button>
+  <a class="nextcard right" id="end-next"><span class="k">Next song →</span><span class="t"></span><span class="f"></span></a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-wordmark">travelinreid</span>
+      <button type="button" class="footer-info-btn" id="footer-info-btn" aria-label="About the name travelinreid"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="11" x2="12" y2="16.5"></line><circle cx="12" cy="7.75" r="0.9" fill="currentColor" stroke="none"></circle></svg></button>
+    </div>
+    <ul class="footer-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#one-big-idea">One Big Idea</a></li>
+      <li><a href="../index.html#dispatches">Dispatches</a></li>
+      <li><a href="../photography.html">Photography</a></li>
+      <li><a href="index.html">Songs</a></li>
+      <li><a href="mailto:hey@travelinreid.com">hey@travelinreid.com</a></li>
+    </ul>
+    <span class="footer-copy">© 2026 Reid Williams</span>
+  </div>
+</footer>
+<div class="info-modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="info-modal">
+    <button type="button" class="info-modal-close" id="info-modal-close" aria-label="Close">×</button>
+    <p class="info-modal-label">About the name</p>
+    <h3 class="info-modal-title">Why &ldquo;travelinreid&rdquo;?</h3>
+    <div class="info-modal-body"><p>It&rsquo;s &ldquo;traveling&rdquo; &mdash; minus the &ldquo;g&rdquo; &mdash; plus Reid.</p><p>In 2000, the first email address I ever obtained for myself I needed because I was taking a trip abroad and needed a way to communicate with everyone back home. As opposed to my &ldquo;work email&rdquo; &mdash; which back then was only accessible on-premises &mdash; this was to be my &ldquo;traveling email.&rdquo;</p><p>Without thinking too much about it, that became the moniker for social media handles and more. Sorry. Lame story, I know.</p></div>
+  </div>
+</div>
+
+<div class="drawer-bg"></div>
+<aside class="drawer" aria-label="All songs"><div class="dr-head"><span class="eyebrow">All songs</span><button type="button" class="dr-close" aria-label="Close">×</button></div><ol class="dr-list"></ol><div class="dr-foot"><a class="sb-btn contents" href="index.html">Songs index →</a></div></aside>
+
+<div class="player" id="player" aria-label="Audio player"></div>
+
+<script src="js/songs-data.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/player.js"></script>
+<script src="js/songs-content.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/song-page.js"></script>
+<div class="draft-banner">Local draft</div>
+</body>
+</html>

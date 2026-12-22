@@ -1,0 +1,7 @@
+# Local-only audio for the songs draft (production audio will live on R2)
+songs/audio/
+# Raw Notion exports; songs/ is rebuilt from them by scripts/import_notion_songs.py
+notion-export/
+
+# Wrangler local state (audio-host deploys)
+.wrangler/

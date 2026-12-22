@@ -1,0 +1,13 @@
+# Serves the Songs audio for travelinreid.com from Cloudflare R2, with range
+# requests (so listeners can skip around in a song).
+#   Pages project:  travelinreid-audio  (travelinreid-audio.pages.dev, audio.travelinreid.com)
+#   R2 bucket:      travelinreid-audio  (the .mp3/.m4a files, same names as songs/audio/)
+# Deploy from this folder:  npx wrangler pages deploy --branch=main
+# (--branch=main makes it the live deployment; the repo's own branch is master)
+name = "travelinreid-audio"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "AUDIO"
+bucket_name = "travelinreid-audio"
