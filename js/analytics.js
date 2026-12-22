@@ -47,13 +47,25 @@
     return u;
   }
 
+  // Shared Meaning puts private codes in its paths: /m/<token> is a
+  // presenter's management key and /s/<slug> a group session's join link.
+  // Report them without the codes.
+  function maskPath(u) {
+    if (u.hostname === 'shared-meaning.travelinreid.com') {
+      u.pathname = u.pathname
+        .replace(/^\/m\/[^/]+/, '/m/:token')
+        .replace(/^\/s\/[^/]+/, '/s/:session');
+    }
+    return u;
+  }
+
   function cleanUrl(raw) {
     var u = new URL(raw, location.origin);
     Array.from(u.searchParams.keys()).forEach(function (k) {
       if (KEEP_PARAMS.indexOf(k) === -1) u.searchParams.delete(k);
     });
     u.hash = '';
-    return songPath(u).toString();
+    return maskPath(songPath(u)).toString();
   }
 
   // Called by the Umami tracker before each send (data-before-send).
@@ -65,7 +77,7 @@
       // parameters, so referrers keep only their path (same-site referrers,
       // which Umami sends as a bare path) or origin and path (other sites).
       if (payload && payload.referrer) {
-        var r = songPath(new URL(payload.referrer, location.origin));
+        var r = maskPath(songPath(new URL(payload.referrer, location.origin)));
         payload.referrer = payload.referrer.charAt(0) === '/'
           ? r.pathname
           : r.origin + r.pathname;
@@ -89,9 +101,17 @@
       if (window.umami && typeof window.umami.track === 'function') {
         if (data) window.umami.track(name, data);
         else window.umami.track(name);
+      } else if (pending.length < 50) {
+        // Umami hasn't loaded yet (an event on page load): send it once it has.
+        pending.push([name, data]);
       }
     } catch (e) { /* analytics must never break the page */ }
   };
+  var pending = [];
+  function flush() {
+    var queued = pending.splice(0);
+    queued.forEach(function (ev) { window.trTrack(ev[0], ev[1]); });
+  }
 
   // site-outbound: a click on a link to any site outside the seven
   // hostnames, recorded by domain only. Links that carry their own
@@ -116,5 +136,6 @@
   s.setAttribute('data-domains', DOMAINS.join(','));
   s.setAttribute('data-exclude-hash', 'true');
   s.setAttribute('data-before-send', 'trBeforeSend');
+  s.onload = flush;
   (document.head || document.documentElement).appendChild(s);
 })();
