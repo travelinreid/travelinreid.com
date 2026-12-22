@@ -35,13 +35,25 @@
   var KEEP_PARAMS = ['s', 'tag', 'rec', 'utm_source', 'utm_medium',
     'utm_campaign', 'utm_content', 'ref'];
 
+  // Umami's Pages report shows paths only, so every song page
+  // (/songs/song.html?s=<slug>) would count as one page. Report each song
+  // as its own readable path instead: /songs/<slug>. Nothing is served at
+  // that path; it exists only in the reports.
+  function songPath(u) {
+    if (u.pathname === '/songs/song.html' && u.searchParams.get('s')) {
+      u.pathname = '/songs/' + u.searchParams.get('s');
+      u.searchParams.delete('s');
+    }
+    return u;
+  }
+
   function cleanUrl(raw) {
     var u = new URL(raw, location.origin);
     Array.from(u.searchParams.keys()).forEach(function (k) {
       if (KEEP_PARAMS.indexOf(k) === -1) u.searchParams.delete(k);
     });
     u.hash = '';
-    return u.toString();
+    return songPath(u).toString();
   }
 
   // Called by the Umami tracker before each send (data-before-send).
@@ -53,7 +65,7 @@
       // parameters, so referrers keep only their path (same-site referrers,
       // which Umami sends as a bare path) or origin and path (other sites).
       if (payload && payload.referrer) {
-        var r = new URL(payload.referrer, location.origin);
+        var r = songPath(new URL(payload.referrer, location.origin));
         payload.referrer = payload.referrer.charAt(0) === '/'
           ? r.pathname
           : r.origin + r.pathname;
